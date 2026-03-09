@@ -1,0 +1,54 @@
+
+ESSTST
+│
+├── cmd/
+│   ├── api/                  # Main API service
+│   │   └── main.go
+│   └── worker/               # ES Sync Worker
+│       └── main.go
+│
+├── internal/
+│   ├── config/               # Load ENV, config
+│   │   └── config.go
+│   │
+│   ├── database/             # MySQL connection
+│   │   └── mysql.go
+│   │
+│   ├── mq/                   # RabbitMQ / Kafka Producer & Consumer
+│   │   ├── producer.go
+│   │   └── consumer.go
+│   │
+│   ├── elastic/              # ES Client + Index helpers
+│   │   ├── client.go
+│   │   ├── branch_index.go
+│   │   └── product_index.go
+│   │
+│   ├── models/               # Struct ของ MySQL
+│   │   ├── branch.go
+│   │   ├── branch_location.go
+│   │   ├── product.go
+│   │   └── ...
+│   │
+│   ├── repository/           # ดึงข้อมูลจาก MySQL
+│   │   ├── branch_repo.go
+│   │   └── product_repo.go
+│   │
+│   ├── service/              # Business Logic (มี Transaction)
+│   │   ├── branch_service.go
+│   │   └── product_service.go
+│   │
+│   ├── handlers/             # API Handler
+│   │   ├── branch_handler.go
+│   │   └── product_handler.go
+│   │
+│   └── events/               # Event Structure + Publish/Consume Logic
+│       ├── event.go
+│       ├── branch_event.go
+│       └── product_event.go
+│
+├── pkg/
+│   └── utils/                # Tools, helpers
+│       └── json.go
+│
+├── go.mod
+└── README.md
